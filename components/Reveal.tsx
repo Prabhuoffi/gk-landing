@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-export default function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+// `delay` is the item's position in a group; each step waits a little longer so cards ripple in.
+export default function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -26,5 +27,5 @@ export default function Reveal({ children, className = "" }: { children: React.R
     };
   }, []);
 
-  return <div ref={ref} className={`reveal${visible ? " is-visible" : ""} ${className}`.trim()}>{children}</div>;
+  return <div ref={ref} className={`reveal${visible ? " is-visible" : ""} ${className}`.trim()} style={delay ? { "--reveal-delay": `${delay * 80}ms` } as CSSProperties : undefined}>{children}</div>;
 }
